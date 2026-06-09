@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asia Collins | Stripe Fraud Ops Candidate</title>
+  <style>
+    :root {
+      --bg:      #0D0D1A;
+      --surface: #13132B;
+      --border:  #2A2A4A;
+      --stripe:  #635BFF;
+      --stripe2: #8B83FF;
+      --accent:  #00D4AA;
+      --text:    #E8E8F4;
+      --muted:   #8888AA;
+      --mono:    'Courier New', monospace;
+      --sans:    'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13,13,26,0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 56px;
+    }
+    .nav-logo {
+      font-family: var(--mono); font-size: 13px;
+      color: var(--stripe); letter-spacing: 0.08em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--stripe2); }
+    .nav-badge {
+      font-family: var(--mono); font-size: 10px;
+      color: var(--accent); border: 1px solid var(--accent);
+      padding: 3px 10px; letter-spacing: 0.1em;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; padding: 80px 2rem 4rem;
+      max-width: 920px; margin: 0 auto; position: relative;
+    }
+    .glow {
+      position: absolute; width: 520px; height: 520px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,91,255,0.09) 0%, transparent 70%);
+      top: 80px; right: -120px; pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--stripe); margin-bottom: 1.4rem;
+    }
+    h1 {
+      font-family: var(--sans);
+      font-size: clamp(44px, 8vw, 80px);
+      font-weight: 800; line-height: 1.0;
+      letter-spacing: -0.02em; margin-bottom: 0.3em;
+    }
+    h1 span { color: var(--stripe2); }
+    .hero-role {
+      font-family: var(--mono); font-size: 16px;
+      color: var(--accent); margin-bottom: 1.8rem; letter-spacing: 0.05em;
+    }
+    .hero-desc {
+      font-size: 16px; color: var(--muted);
+      max-width: 640px; line-height: 1.78; margin-bottom: 2.4rem;
+    }
+    .hero-desc strong { color: var(--text); }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--stripe); color: #fff;
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; padding: 12px 24px;
+      border: none; cursor: pointer;
+      transition: background 0.2s; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--stripe2); }
+    .btn-ghost {
+      background: transparent; color: var(--stripe2);
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; padding: 12px 24px;
+      border: 1px solid var(--border); cursor: pointer;
+      transition: border-color 0.2s, color 0.2s; display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--stripe2); }
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 3.5rem; flex-wrap: wrap;
+    }
+    .stat-val {
+      font-size: 32px; font-weight: 800;
+      color: var(--stripe2); line-height: 1;
+    }
+    .stat-label {
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); margin-top: 4px;
+    }
+
+    /* ── SECTION CHROME ── */
+    section {
+      padding: 80px 2rem; max-width: 920px; margin: 0 auto;
+    }
+    .section-label {
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--stripe); margin-bottom: 0.6rem;
+    }
+    h2 {
+      font-size: clamp(26px, 5vw, 40px); font-weight: 800;
+      line-height: 1.1; letter-spacing: -0.01em;
+      color: var(--text); margin-bottom: 1.6rem;
+    }
+    h2 em { font-style: normal; color: var(--stripe2); }
+    .rule { border: none; border-top: 1px solid var(--border); margin: 0 0 2rem; }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1px; background: var(--border); border: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    .skill-card {
+      background: var(--surface); padding: 1.5rem; transition: background 0.2s;
+    }
+    .skill-card:hover { background: #1c1c36; }
+    .skill-icon { font-size: 22px; margin-bottom: 0.7rem; }
+    .skill-title {
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--stripe2); margin-bottom: 0.4rem;
+    }
+    .skill-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .skill-bar-wrap { margin-top: 0.8rem; background: var(--border); height: 3px; }
+    .skill-bar { height: 3px; background: var(--stripe); }
+    .tools-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .tag {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
+      color: var(--muted); border: 1px solid var(--border);
+      padding: 4px 12px; background: var(--surface);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .tag:hover { border-color: var(--stripe2); color: var(--stripe2); }
+    .tag.hot { border-color: var(--stripe); color: var(--stripe2); }
+
+    /* ── FIT ── */
+    .fit-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: var(--border); border: 1px solid var(--border);
+    }
+    .fit-item { background: var(--surface); padding: 1.6rem; }
+    .fit-item strong {
+      display: block; font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .fit-item p { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+    .fit-check { color: var(--accent); margin-right: 6px; }
+    .callout {
+      margin-top: 2rem; background: var(--surface);
+      border-left: 3px solid var(--stripe); padding: 1.4rem 1.6rem;
+    }
+    .callout-label {
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--stripe); margin-bottom: 0.5rem;
+    }
+    .callout p { font-size: 14px; color: var(--muted); line-height: 1.75; }
+
+    /* ── EXPERIENCE ── */
+    .exp-entry { padding: 1.8rem 0; border-bottom: 1px solid var(--border); }
+    .exp-entry:last-child { border-bottom: none; }
+    .exp-meta {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.3rem;
+    }
+    .exp-role { font-size: 16px; font-weight: 700; color: var(--text); }
+    .exp-dates {
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.06em; color: var(--stripe);
+    }
+    .exp-company {
+      font-family: var(--mono); font-size: 12px;
+      color: var(--muted); margin-bottom: 1rem;
+    }
+    .exp-bullets { list-style: none; padding: 0; }
+    .exp-bullets li {
+      font-size: 14px; color: var(--muted); line-height: 1.65;
+      padding-left: 1.1rem; position: relative; margin-bottom: 0.5rem;
+    }
+    .exp-bullets li::before {
+      content: '—'; color: var(--stripe); position: absolute;
+      left: 0; font-size: 12px; top: 1px;
+    }
+
+    /* ── CONTACT ── */
+    .contact-block {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 3rem; display: grid;
+      grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;
+    }
+    .contact-block h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
+    .contact-block p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+    .contact-link {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em;
+      color: var(--muted); text-decoration: none;
+      display: flex; align-items: center; gap: 0.6rem; transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--stripe2); }
+    .contact-link .dash { color: var(--stripe); font-size: 16px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border); text-align: center;
+      padding: 1.5rem; font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.06em; color: var(--muted);
+    }
+    footer span { color: var(--stripe2); }
+
+    /* ── CERTS ROW ── */
+    .certs-row { display: flex; flex-direction: column; gap: 0.8rem; }
+    .cert-item {
+      display: flex; justify-content: space-between;
+      align-items: baseline; flex-wrap: wrap; gap: 0.5rem;
+      border-bottom: 1px solid var(--border); padding-bottom: 0.8rem;
+    }
+    .cert-item:last-child { border-bottom: none; }
+    .cert-name { color: var(--text); font-weight: 700; font-size: 14px; }
+    .cert-issuer {
+      font-family: var(--mono); font-size: 11px; color: var(--stripe);
+    }
+    .cert-sub { font-size: 12px; color: var(--muted); width: 100%; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .fit-grid { grid-template-columns: 1fr; }
+      .contact-block { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.8rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">// ASIA.COLLINS</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#fit">Role Fit</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <span class="nav-badge">Available Now</span>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="glow"></div>
+  <p class="hero-eyebrow">Stripe Fraud Operations Candidate &nbsp;//&nbsp; Atlanta, GA</p>
+  <h1>Asia <span>Collins</span></h1>
+  <p class="hero-role">Payments Fraud Investigator</p>
+  <p class="hero-desc">
+    <strong>4+ years investigating complex financial cases at scale.</strong> From transaction anomaly
+    detection at Bank of America to compliance risk analysis at DXC Technology, I've built every skill
+    Stripe's Fraud Operations team needs — root cause analysis, cross-functional project leadership,
+    and the operational rigor to protect a global payments ecosystem.
+  </p>
+  <div class="hero-ctas">
+    <a href="#fit" class="btn-primary">View Role Fit</a>
+    <a href="#contact" class="btn-ghost">Contact Me</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-val">4+</div>
+      <div class="stat-label">Years Financial Investigations</div>
+    </div>
+    <div>
+      <div class="stat-val">50+</div>
+      <div class="stat-label">Institutions Managed</div>
+    </div>
+    <div>
+      <div class="stat-val">30%</div>
+      <div class="stat-label">Faster Resolution Time</div>
+    </div>
+    <div>
+      <div class="stat-val">95%</div>
+      <div class="stat-label">CSAT Maintained</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">01 / About</p>
+  <h2>5 years of <em>precision.</em> Built for <em>Stripe.</em></h2>
+  <hr class="rule" />
+  <p style="color:var(--muted); max-width:680px; line-height:1.82; font-size:15px;">
+    I am Asia Collins, a compliance and investigations professional from Atlanta, Georgia with over four
+    years of hands-on experience conducting complex financial transaction reviews, identifying risk patterns,
+    and enforcing regulatory standards in high-volume environments. Every role I've held has demanded
+    exactly what Stripe's Fraud Operations team requires: analytical precision, independent judgment on
+    ambiguous cases, and the discipline to protect financial ecosystems that cannot afford to fail.
+    <br><br>
+    At Bank of America I investigated discrepancies across millions of records and coordinated with 50+
+    financial institutions. At DXC Technology I led 2nd- and 3rd-tier investigations, authored 20+ SOPs,
+    and reduced resolution time by 30%. I've detected anomalies in large transactional datasets, trained
+    analysts, and delivered meticulous documentation that holds up under regulatory scrutiny.
+    I am currently pursuing my CAMS (Certified Anti-Money Laundering Specialist) certification.
+    The Fraud Ops mission — guarding the global financial ecosystem and making fraud unprofitable —
+    is the work I've been building toward.
+  </p>
+  <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.8rem;">
+    <span class="tag hot">Atlanta, GA</span>
+    <span class="tag hot">U.S. Citizen</span>
+    <span class="tag hot">CAMS In Progress</span>
+    <span class="tag hot">Certified Scrum Master</span>
+    <span class="tag">Available Immediately</span>
+    <span class="tag">Remote or In-Office</span>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">02 / Skills</p>
+  <h2>Core <em>Capabilities</em></h2>
+  <hr class="rule" />
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-title">Fraud & Compliance Investigation</div>
+      <div class="skill-desc">4+ years independently investigating complex financial cases — transaction anomalies, discrepancy resolution, risk pattern detection — with audit-ready documentation on every case.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🧩</div>
+      <div class="skill-title">Root Cause Analysis</div>
+      <div class="skill-desc">Identifying systemic gaps across high-volume case queues and driving process improvements that reduce recurrence. Reduced repeat incidents by 25% at DXC through structured RCA.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <div class="skill-title">Data & Anomaly Detection</div>
+      <div class="skill-desc">Analyzed large transactional datasets at Bank of America to surface trends, anomalies, and compliance risks — reducing discrepancies by 20% through proactive, data-led intervention.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🚨</div>
+      <div class="skill-title">High-Urgency Case Management</div>
+      <div class="skill-desc">Managed 50+ weekly cases under SLA pressure with 95% CSAT. Experienced triaging urgent fraud incidents, coordinating rapid user communications, and escalating to financial partners.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:91%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-title">SOP & Workflow Design</div>
+      <div class="skill-desc">Authored 20+ SOPs and knowledge-base articles that increased first-contact resolution by 40%. Directly translatable to designing fraud investigation workflows and analyst playbooks at scale.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:87%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-title">Cross-Functional Leadership</div>
+      <div class="skill-desc">Coordinated case prioritization across teams, delivered analyst training, and collaborated with stakeholders to implement targeted solutions — aligned with Stripe's cross-functional project leadership requirement.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:84%"></div></div>
+    </div>
+  </div>
+
+  <p style="font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.8rem;">Tools & Platforms</p>
+  <div class="tools-row">
+    <span class="tag hot">Transaction Anomaly Detection</span>
+    <span class="tag hot">Compliance Investigations</span>
+    <span class="tag hot">Risk Pattern Analysis</span>
+    <span class="tag hot">Root Cause Analysis</span>
+    <span class="tag hot">Regulatory Compliance (U.S. Banking)</span>
+    <span class="tag">Denied-Party Screening</span>
+    <span class="tag">OFAC / Sanctions Fundamentals</span>
+    <span class="tag">ServiceNow</span>
+    <span class="tag">Okta / Azure AD</span>
+    <span class="tag">Zendesk</span>
+    <span class="tag">Microsoft Office Suite</span>
+    <span class="tag">O365 / Google Workspace</span>
+    <span class="tag">Talkdesk</span>
+    <span class="tag">ITIL Fundamentals</span>
+    <span class="tag">CSM Certified</span>
+    <span class="tag">CAMS In Progress</span>
+  </div>
+</section>
+
+<!-- ROLE FIT -->
+<section id="fit">
+  <p class="section-label">03 / Role Fit</p>
+  <h2>Why Asia Fits <em>Stripe Fraud Ops</em></h2>
+  <hr class="rule" />
+
+  <p style="color:var(--muted);max-width:660px;font-size:14px;line-height:1.8;margin-bottom:2rem;">
+    Stripe's Fraud Operations team needs investigators who can analyze high-risk accounts, lead root cause
+    analyses, drive cross-functional projects, and protect users impacted by fraud decisions. Asia Collins
+    has executed every one of these functions across banking and fintech — here's the direct alignment.
+  </p>
+
+  <div class="fit-grid">
+    <div class="fit-item">
+      <strong><span class="fit-check">✓</span> 3+ Years Complex Investigations</strong>
+      <p>Meets and exceeds the minimum. 4+ years independently investigating layered financial cases at Bank of America and DXC Technology — applying regulatory guidelines, resolving discrepancies, and delivering audit-ready case determinations.</p>
+    </div>
+    <div class="fit-item">
+      <strong><span class="fit-check">✓</span> Cross-Functional Project Leadership</strong>
+      <p>Led cross-team initiatives at DXC to identify compliance gaps and implement process improvements. Coordinated case workflows across 50+ financial institutions at Bank of America. Exceeds the 1-year requirement.</p>
+    </div>
+    <div class="fit-item">
+      <strong><span class="fit-check">✓</span> Data-Driven Solutions</strong>
+      <p>Analyzed large transactional datasets to detect anomalies, trends, and compliance risks at Bank of America — reducing discrepancies by 20%. Experienced turning data patterns into tactical and strategic recommendations for leadership.</p>
+    </div>
+    <div class="fit-item">
+      <strong><span class="fit-check">✓</span> Fraud Pattern Detection</strong>
+      <p>Deep experience identifying transaction anomalies and risk signals consistent with card testing, account-level irregularities, and denied-party screening. Applied U.S. banking regulatory frameworks throughout all investigative work.</p>
+    </div>
+    <div class="fit-item">
+      <strong><span class="fit-check">✓</span> Analyst Training & Knowledge Transfer</strong>
+      <p>Authored 20+ SOPs at DXC that increased first-contact resolution by 40%. Delivered end-user training at Rheem that reduced escalations by 20%. Ready for vendor-location training visits and knowledge-sharing initiatives at Stripe.</p>
+    </div>
+    <div class="fit-item">
+      <strong><span class="fit-check">✓</span> User-Centric & Process-Improvement Mindset</strong>
+      <p>Consistently balanced rigorous compliance enforcement with clear user communication — achieving 95% CSAT on complex case queues. Proactively advocated for process changes that addressed root causes, not just symptoms.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p class="callout-label">Mission Alignment</p>
+    <p>
+      Stripe's Fraud Operations mission is to make fraud difficult and unprofitable for anyone trying
+      to attack through the platform. That means being a guardian, not just an investigator. Every role
+      in Asia's career has been built on that same instinct: identify the risk before it becomes an
+      incident, document what happened so it doesn't happen again, and protect the people and institutions
+      depending on the system to work. Atlanta is one of Stripe's two listed office locations for this
+      role. Asia is here, ready, and aligned.
+    </p>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">04 / Experience</p>
+  <h2>Work <em>History</em></h2>
+  <hr class="rule" />
+
+  <div class="exp-entry">
+    <div class="exp-meta">
+      <span class="exp-role">Compliance and Risk Investigations Analyst</span>
+      <span class="exp-dates">Dec 2023 — May 2026</span>
+    </div>
+    <div class="exp-company">DXC Technology // Atlanta, GA (Remote)</div>
+    <ul class="exp-bullets">
+      <li>Independently resolved complex 2nd- and 3rd-tier compliance and risk investigations using structured diagnostic methodologies and SOPs, reducing average resolution time by 30% — directly mirrors the deep-dive merchant account analysis required in Stripe Fraud Ops.</li>
+      <li>Identified systemic risk patterns across 50+ weekly cases, escalating findings and collaborating with cross-functional stakeholders to drive process improvements — analogous to leading root cause analyses and advocating for detection enhancements.</li>
+      <li>Authored and maintained 20+ SOPs and knowledge-base articles, increasing first-contact resolution by 40% and reducing repeat incidents by 25%; directly supports designing scalable fraud investigation workflows and analyst training at vendor locations.</li>
+      <li>Managed 50+ weekly cases with 95% CSAT and full SLA compliance, maintaining meticulous case ownership and documentation consistent with Stripe's fraud decisioning and financial partner communication standards.</li>
+      <li>Administered Okta, Azure AD, and O365 enterprise platforms, ensuring compliant identity and access management — supporting the account-level context required in account takeover (ATO) investigations.</li>
+    </ul>
+  </div>
+
+  <div class="exp-entry">
+    <div class="exp-meta">
+      <span class="exp-role">Risk and Compliance Support Analyst</span>
+      <span class="exp-dates">Apr 2023 — Nov 2023</span>
+    </div>
+    <div class="exp-company">Rheem Manufacturing Inc. // Atlanta, GA (Remote)</div>
+    <ul class="exp-bullets">
+      <li>Identified recurring risk and compliance issues through cross-functional collaboration, implementing targeted solutions that reduced support escalations by 20% — directly applicable to identifying gaps in fraud detection strategies and driving operational improvements.</li>
+      <li>Delivered end-user training on tools, workflows, and best practices, building team capability and reducing escalations — supports fraud analyst onboarding, mentoring, and knowledge-sharing responsibilities in Stripe's global analyst network.</li>
+    </ul>
+  </div>
+
+  <div class="exp-entry">
+    <div class="exp-meta">
+      <span class="exp-role">Financial Compliance Investigator II</span>
+      <span class="exp-dates">Dec 2022 — Apr 2023</span>
+    </div>
+    <div class="exp-company">Bank of America // Atlanta, GA (Remote)</div>
+    <ul class="exp-bullets">
+      <li>Conducted independent investigations of discrepancies in high-volume financial transactions, applying U.S. regulatory guidelines and internal compliance policies — directly analogous to investigating fraudulent merchant accounts and card-not-present fraud vectors at Stripe.</li>
+      <li>Analyzed large transactional datasets to detect anomalies, trends, and compliance risks, reducing discrepancies by 20% through systematic root-cause analysis and proactive intervention.</li>
+      <li>Prepared comprehensive investigation reports used in audit processes and regulatory reviews, providing actionable insights on 95% of analyzed transactions and supporting executive decision-making.</li>
+      <li>Maintained strict confidentiality of sensitive financial and customer data throughout all investigation workflows — aligned with Stripe's partner financial institution communication standards.</li>
+    </ul>
+  </div>
+
+  <div class="exp-entry">
+    <div class="exp-meta">
+      <span class="exp-role">Senior Compliance Case Specialist</span>
+      <span class="exp-dates">Mar 2021 — Oct 2022</span>
+    </div>
+    <div class="exp-company">Bank of America // Atlanta, GA (Remote)</div>
+    <ul class="exp-bullets">
+      <li>Managed a network of 50+ financial institutions, conducting thorough research and resolving encoding errors in coordination with the payments company — requiring strong independent judgment on complex, ambiguous cases consistent with Stripe fraud investigations.</li>
+      <li>Coordinated case prioritization and distribution to analysts with detailed documentation, ensuring compliance-driven workflows met accuracy and timeliness benchmarks under high caseloads.</li>
+      <li>Collaborated with team leads to oversee final case resolution stages, verifying all issues were fully addressed before closure — ensuring quality control, audit readiness, and accurate case determinations for users and partner institutions.</li>
+    </ul>
+  </div>
+
+  <div style="margin-top:2.5rem;">
+    <p style="font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem;">Education & Certifications</p>
+    <div class="certs-row">
+      <div class="cert-item">
+        <span class="cert-name">Certified Scrum Master (CSM)</span>
+        <span class="cert-issuer">Agile Enterprise Coach · Earned</span>
+        <span class="cert-sub">Agile / Scrum methodology, sprint planning, cross-functional team coordination</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">CAMS — Certified Anti-Money Laundering Specialist</span>
+        <span class="cert-issuer">ACAMS · In Progress</span>
+        <span class="cert-sub">Preferred qualification for the Stripe Fraud Investigator role; actively pursuing</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">ITIL Fundamentals</span>
+        <span class="cert-issuer">Incident, Problem & Change Management · Background Held</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">YearUp Apprenticeship: Technology and Business Development</span>
+        <span class="cert-issuer">Atlanta, GA · Graduated May 2021</span>
+        <span class="cert-sub">Rigorous technical and professional development apprenticeship that launched a 5-year career in financial compliance and investigations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">05 / Contact</p>
+  <h2>Ready to <em>Talk.</em></h2>
+  <hr class="rule" />
+  <div class="contact-block">
+    <div>
+      <h3>Let's connect.</h3>
+      <p style="margin-top:0.7rem;">
+        Four years of complex financial investigations. Atlanta-based — one of Stripe's two listed office
+        locations. Available immediately, open to hybrid or remote. Ready to guard the global financial ecosystem.
+      </p>
+      <a href="https://stripe.com/jobs/listing/payments-fraud-investigator/7913406/apply"
+         class="btn-primary" style="margin-top:1.5rem;display:inline-block;">
+        Apply at Stripe →
+      </a>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:collinsasiatech@gmail.com" class="contact-link">
+        <span class="dash">—</span> collinsasiatech@gmail.com
+      </a>
+      <a href="tel:+14706818205" class="contact-link">
+        <span class="dash">—</span> (470) 681-8205
+      </a>
+      <a href="https://linkedin.com/in/asiacollins" class="contact-link">
+        <span class="dash">—</span> linkedin.com/in/asiacollins
+      </a>
+      <a href="#" class="contact-link">
+        <span class="dash">—</span> Atlanta, Georgia
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Asia Collins © 2026 &nbsp;—&nbsp; <span>Stripe Fraud Ops Candidate</span> &nbsp;//&nbsp; Atlanta, GA
+</footer>
+
+</body>
+</html>
